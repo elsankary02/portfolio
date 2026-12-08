@@ -29,17 +29,6 @@ const groups: { key: Project["category"]; title: string; note: string }[] = [
     title: "Personal Projects",
     note: "Apps I designed and built myself.",
   },
-]; title: string; note: string }[] = [
-  {
-    key: "personal",
-    title: "Personal Projects",
-    note: "Apps I designed and built myself.",
-  },
-  {
-    key: "professional",
-    title: "Professional Contributions",
-    note: "Published apps I contributed to as part of a team.",
-  },
 ];
 
 function ProjectMedia({ project }: { project: Project }) {

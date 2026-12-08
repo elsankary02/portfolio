@@ -1,4 +1,4 @@
-﻿﻿import { Project } from "@/types";
+import { Project } from "@/types";
 
 // Only claims that match what was actually built. Add real links/tech where marked TODO.
 export const projects: Project[] = [
