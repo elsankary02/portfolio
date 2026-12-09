@@ -131,7 +131,7 @@ export default function Contact() {
                   <span className="w-10 h-10 rounded-xl bg-overlay/[0.05] flex items-center justify-center group-hover:bg-primary-500/10 transition-colors">
                     <Mail size={18} />
                   </span>
-                  mohamedibrahimsoftware02@gmail.com
+                  m.ibrahim.software@gmail.com
                 </a>
                 <a
                   href="tel:+201204306044"
