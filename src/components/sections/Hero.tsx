@@ -135,7 +135,7 @@ export default function Hero() {
                 <Github size={22} />
               </a>
               <a
-                href="mailto:mohamedibrahimsoftware02@gmail.com"
+                href="mailto:m.ibrahim.software@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-foreground/40 hover:text-primary-400 transition-colors duration-300"
