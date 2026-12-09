@@ -4,20 +4,64 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    /* Dark theme (primary) - deep charcoal backgrounds and Flutter blue accents */
+    --background: 10 14 23; /* #0A0E17 */
+    --surface: 17 24 39; /* #111827 */
+    --card: 26 34 51; /* #1A2233 */
+    --border: 148 163 184; /* rgb for #94A3B8 (used with alpha) */
+    --heading: 248 250 252; /* #F8FAFC */
+    --text: 148 163 184; /* #94A3B8 - text secondary */
+    --foreground: 148 163 184; /* kept as secondary text by default */
 
-    /* Dark Professional */
-    --background: 11 15 23;
-    --surface: 21 28 40;
-    --card: 21 28 40;
-    --border: 32 43 58;
+    /* Primary (Flutter blue) and accent (cyan) */
+    --primary: 59 130 246; /* #3B82F6 */
+    --primary-50: 239 246 255;
+    --primary-100: 219 234 254;
+    --primary-200: 191 219 254;
+    --primary-300: 147 197 253;
+    --primary-400: 96 165 250; /* #60A5FA - hover */
+    --primary-500: 59 130 246; /* #3B82F6 */
+    --primary-600: 37 99 235;
+    --primary-700: 29 78 216;
+    --primary-800: 30 64 175;
+    --primary-900: 30 58 138;
+    --primary-950: 13 42 100;
 
-    --heading: 232 238 247;
-    --foreground: 232 238 247;
-    --text: 148 163 184;
+    --secondary: 6 182 212; /* Accent cyan #06B6D4 */
+    --secondary-50: 236 253 255;
+    --secondary-100: 207 250 254;
+    --secondary-200: 165 243 252;
+    --secondary-300: 94 234 245;
+    --secondary-400: 45 212 237;
+    --secondary-500: 6 182 212;
+    --secondary-600: 3 168 190;
+    --secondary-700: 8 145 148;
+    --secondary-800: 12 118 136;
+    --secondary-900: 13 98 118;
+    --secondary-950: 8 56 67;
 
-    /* Flutter Blue */
-    --primary: 59 130 246;
+    /* Overlay and glow */
+    --overlay: 255 255 255; /* used for subtle frosted overlays */
+    --glow: 59 130 246; /* rgb for glow color (used with alpha) */
+  }
+
+  .light {
+    /* Backgrounds */
+    --background: 250 250 252; /* #FAFAFC */
+    --surface: 255 255 255;
+    --card: 255 255 255;
+
+    /* Borders */
+    --border: 26 34 51; /* #E2E8F0 */
+
+    /* Text */
+    --heading: 15 23 42; /* #0F172A */
+    --foreground: 51 65 85; /* #334155 */
+    --text: 100 116 139; /* #64748B */
+
+    /* Primary - Flutter Blue */
+    --primary: 37 99 235;
+
     --primary-50: 239 246 255;
     --primary-100: 219 234 254;
     --primary-200: 191 219 254;
@@ -28,68 +72,28 @@
     --primary-700: 29 78 216;
     --primary-800: 30 64 175;
     --primary-900: 30 58 138;
-    --primary-950: 13 42 100;
+    --primary-950: 23 37 84;
 
-    /* Keep accents within the blue palette */
-    --secondary: 96 165 250;
-    --secondary-50: 239 246 255;
-    --secondary-100: 219 234 254;
-    --secondary-200: 191 219 254;
-    --secondary-300: 147 197 253;
-    --secondary-400: 96 165 250;
-    --secondary-500: 59 130 246;
-    --secondary-600: 37 99 235;
-    --secondary-700: 29 78 216;
-    --secondary-800: 30 64 175;
-    --secondary-900: 30 58 138;
-    --secondary-950: 13 42 100;
+    /* Secondary */
+    --secondary: 14 165 233;
 
-    --overlay: 255 255 255;
-    --glow: 59 130 246;
-  }
+    --secondary-50: 240 249 255;
+    --secondary-100: 224 242 254;
+    --secondary-200: 186 230 253;
+    --secondary-300: 125 211 252;
+    --secondary-400: 56 189 248;
+    --secondary-500: 14 165 233;
+    --secondary-600: 2 132 199;
+    --secondary-700: 3 105 161;
+    --secondary-800: 7 89 133;
+    --secondary-900: 12 74 110;
+    --secondary-950: 8 47 73;
 
-  .light {
-    color-scheme: light;
-
-    /* Light Professional */
-    --background: 245 247 250;
-    --surface: 255 255 255;
-    --card: 255 255 255;
-    --border: 226 232 240;
-
-    --heading: 15 23 42;
-    --foreground: 15 23 42;
-    --text: 100 116 139;
-
-    /* Navy Blue */
-    --primary: 30 64 175;
-    --primary-50: 239 246 255;
-    --primary-100: 219 234 254;
-    --primary-200: 191 219 254;
-    --primary-300: 147 197 253;
-    --primary-400: 30 64 175;
-    --primary-500: 30 64 175;
-    --primary-600: 23 37 84;
-    --primary-700: 15 23 42;
-    --primary-800: 15 23 42;
-    --primary-900: 15 23 42;
-    --primary-950: 15 23 42;
-
-    --secondary: 30 64 175;
-    --secondary-50: 239 246 255;
-    --secondary-100: 219 234 254;
-    --secondary-200: 191 219 254;
-    --secondary-300: 147 197 253;
-    --secondary-400: 30 64 175;
-    --secondary-500: 30 64 175;
-    --secondary-600: 23 37 84;
-    --secondary-700: 15 23 42;
-    --secondary-800: 15 23 42;
-    --secondary-900: 15 23 42;
-    --secondary-950: 15 23 42;
-
+    /* Overlay */
     --overlay: 15 23 42;
-    --glow: 30 64 175;
+
+    /* Glow */
+    --glow: 37 99 235;
   }
 
   html {
@@ -111,17 +115,13 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgb(var(--overlay) / 0.15);
+    background: rgb(var(--overlay) / 0.1);
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--overlay) / 0.25);
+    background: rgb(var(--overlay) / 0.2);
   }
-}
-
-body {
-  transition: background-color 250ms ease, color 250ms ease;
 }
 
 @layer utilities {
