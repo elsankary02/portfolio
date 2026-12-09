@@ -1,10 +1,12 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
-const links = [
-  { label: "Home", href: "#hero" },
+const navItems = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
@@ -13,84 +15,118 @@ const links = [
 ];
 
 export default function Navigation() {
-  const [isLight, setIsLight] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
-    setIsLight(document.documentElement.classList.contains("light"));
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+
+      const sections = navItems.map((item) => item.href.slice(1));
+      for (const section of sections.reverse()) {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 150) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleTheme = () => {
-    const nextIsLight = !isLight;
-
-    document.documentElement.classList.toggle("light", nextIsLight);
-    localStorage.setItem("portfolio-theme", nextIsLight ? "light" : "dark");
-    setIsLight(nextIsLight);
+  const handleClick = (href: string) => {
+    setIsOpen(false);
+    const el = document.querySelector(href);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
-  const closeMenu = () => setMenuOpen(false);
-
   return (
-    <header className="sticky top-0 z-50 border-b border-border/20 bg-background/85 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a
-          href="#hero"
-          onClick={closeMenu}
-          className="text-xl font-bold tracking-tight text-foreground"
-        >
-          Mohamed<span className="text-primary-400">.</span>
-        </a>
+    <header
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+        scrolled
+          ? "bg-background/80 backdrop-blur-xl border-b border-overlay/5"
+          : "bg-transparent",
+      )}
+    >
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20">
+          <motion.a
+            href="#"
+            className="text-xl font-bold text-foreground"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+          >
+            Mohamed<span className="text-primary-400"> Ibrahim</span>
+          </motion.a>
 
-        <div className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-foreground/60 transition-colors hover:text-primary-400"
+          <div className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
+              <button
+                key={item.href}
+                onClick={() => handleClick(item.href)}
+                className={cn(
+                  "px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300",
+                  activeSection === item.href.slice(1)
+                    ? "text-foreground bg-overlay/10"
+                    : "text-foreground/50 hover:text-foreground hover:bg-overlay/5",
+                )}
+              >
+                {item.label}
+              </button>
+            ))}
+            <div className="ml-4 pl-4 border-l border-overlay/10">
+              <ThemeToggle />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 md:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 text-foreground/70 hover:text-foreground"
+              aria-label="Toggle menu"
             >
-              {link.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
-            className="rounded-xl border border-border/20 bg-card p-2.5 text-foreground transition hover:text-primary-400"
-          >
-            {isLight ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            className="rounded-xl border border-border/20 bg-card p-2.5 text-foreground md:hidden"
-          >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </nav>
 
-      {menuOpen && (
-        <div className="border-t border-border/20 bg-background px-6 py-4 md:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                className="rounded-lg px-3 py-3 text-sm font-medium text-foreground/70 transition hover:bg-card hover:text-primary-400"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden border-t border-overlay/5 bg-background/95 backdrop-blur-xl"
+          >
+            <div className="px-4 py-4 space-y-1">
+              {navItems.map((item, i) => (
+                <motion.button
+                  key={item.href}
+                  onClick={() => handleClick(item.href)}
+                  className="block w-full text-left px-4 py-3 text-sm font-medium rounded-lg text-foreground/60 hover:text-foreground hover:bg-overlay/5 transition-colors"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                >
+                  {item.label}
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

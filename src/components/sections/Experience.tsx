@@ -10,8 +10,8 @@ export default function Experience() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           label="Experience"
-          title="Where I've worked."
-          description="Freelance Flutter work on published apps, focused on clean UI and reliable delivery."
+          title="A track record of delivering impact."
+          description="Building polished Flutter apps for clients, from idea to launch, with a strong focus on clean architecture, smooth UX, and reliable delivery."
         />
 
         <div className="relative max-w-4xl mx-auto">

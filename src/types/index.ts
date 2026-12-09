@@ -2,19 +2,20 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: "personal" | "professional";
   overview: string;
   role: string;
+  challenges: string[];
+  solutions: string[];
   keyFeatures: string[];
   technologies: string[];
+  results: string[];
   appStore?: string;
+  appStoreProvider?: string;
   googlePlay?: string;
   github?: string;
-  image?: string;
+  image: string;
   showcaseImage?: string;
   showcaseScale?: number;
-  cardLight?: string;
-  cardDark?: string;
   gradient: string;
 }
 

@@ -19,7 +19,7 @@ export default function Skills() {
         <SectionHeading
           label="Skills"
           title="Tools, technologies, and expertise."
-          description="What I work with, grouped by area. A brighter dot means I'm more confident with it."
+          description="A comprehensive overview of what I bring to the table."
         />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
