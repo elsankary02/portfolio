@@ -125,7 +125,7 @@ export default function Contact() {
 
               <div className="space-y-4">
                 <a
-                  href="mailto:mohamedibrahimsoftware02@gmail.com"
+                  href="mailto:m.ibrahim.software@gmail.com"
                   className="flex items-center gap-3 text-sm text-foreground/60 hover:text-primary-400 transition-colors group"
                 >
                   <span className="w-10 h-10 rounded-xl bg-overlay/[0.05] flex items-center justify-center group-hover:bg-primary-500/10 transition-colors">
