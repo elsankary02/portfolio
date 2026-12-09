@@ -62,7 +62,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "Debugging", level: 5 },
       { name: "Basic Unit Testing", level: 3 },
-      { name: "Widget Testing (Learning Stage)", level: 2 },
+      { name: "Widget Testing (Learning)", level: 2 },
     ],
   },
   {
@@ -74,14 +74,6 @@ export const skillCategories: SkillCategory[] = [
       { name: "Time Management", level: 5 },
       { name: "Requirement Understanding", level: 5 },
       { name: "Client Communication", level: 5 },
-    ],
-  },
-  {
-    title: "UI Development with Flutter Widgets",
-    skills: [
-      { name: "Responsive and Clean User Interfaces", level: 5 },
-      { name: "Material Design Widgets", level: 5 },
-      { name: "Cupertino Widgets", level: 2 },
     ],
   },
 ];
