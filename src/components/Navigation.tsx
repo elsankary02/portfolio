@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const links = [
   { label: "Home", href: "#hero" },
@@ -38,9 +38,8 @@ export default function Navigation() {
           onClick={closeMenu}
           className="text-xl font-bold tracking-tight text-foreground"
         >
-          Mohamed<span className="text-primary-400">.</span>
+          Mohamed <span className="text-primary-400">Ibrahim</span>
         </a>
-
         <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <a
@@ -57,7 +56,9 @@ export default function Navigation() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
+            aria-label={
+              isLight ? "Switch to dark theme" : "Switch to light theme"
+            }
             className="rounded-xl border border-border/20 bg-card p-2.5 text-foreground transition hover:text-primary-400"
           >
             {isLight ? <Moon size={18} /> : <Sun size={18} />}
